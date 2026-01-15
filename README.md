@@ -336,4 +336,4 @@ This project serves as a reference implementation for event-driven data pipeline
 
 ## License
 
-This project is provided as an educational example for building event-driven data pipelines on AWS.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
