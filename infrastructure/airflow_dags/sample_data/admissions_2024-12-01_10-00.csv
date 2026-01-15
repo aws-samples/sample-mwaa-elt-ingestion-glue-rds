@@ -1,0 +1,16 @@
+admission_id,patient_id,patient_name,age,gender,admission_date,discharge_date,diagnosis_code,diagnosis_description,department,attending_physician,admission_type,insurance_provider,total_charges,length_of_stay_days,readmission_30_days
+ADM001,PT1001,John Smith,45,Male,2024-12-01 08:30:00,2024-12-03 14:00:00,I21.0,Acute myocardial infarction,Cardiology,Dr. Sarah Johnson,Emergency,Blue Cross,15750.50,2,false
+ADM002,PT1002,Maria Garcia,62,Female,2024-12-01 09:15:00,2024-12-05 10:30:00,J18.9,Pneumonia,Pulmonology,Dr. Michael Chen,Emergency,Medicare,12300.75,4,false
+ADM003,PT1003,Robert Williams,38,Male,2024-12-01 10:00:00,2024-12-01 16:00:00,S06.0,Concussion,Emergency,Dr. Emily Davis,Emergency,Aetna,3500.00,0,false
+ADM004,PT1004,Jennifer Brown,55,Female,2024-12-01 11:30:00,2024-12-04 09:00:00,K80.2,Gallstone with cholecystitis,Surgery,Dr. David Martinez,Elective,United Healthcare,18900.25,2,false
+ADM005,PT1005,Michael Johnson,71,Male,2024-12-01 13:00:00,2024-12-08 11:00:00,I50.9,Heart failure,Cardiology,Dr. Sarah Johnson,Urgent,Medicare,22450.00,6,false
+ADM006,PT1006,Lisa Anderson,29,Female,2024-12-01 14:20:00,2024-12-02 10:00:00,O80,Normal delivery,Obstetrics,Dr. Amanda White,Elective,Cigna,8750.50,0,false
+ADM007,PT1007,David Martinez,48,Male,2024-12-01 15:45:00,2024-12-03 12:00:00,E11.9,Type 2 diabetes mellitus,Endocrinology,Dr. Robert Lee,Urgent,Blue Cross,9200.00,1,false
+ADM008,PT1008,Patricia Taylor,66,Female,2024-12-01 16:30:00,2024-12-06 14:30:00,M17.1,Osteoarthritis of knee,Orthopedics,Dr. James Wilson,Elective,Medicare,25600.75,4,false
+ADM009,PT1009,James Thomas,52,Male,2024-12-01 17:00:00,2024-12-02 08:00:00,K35.8,Acute appendicitis,Surgery,Dr. David Martinez,Emergency,Aetna,11200.00,0,false
+ADM010,PT1010,Mary Jackson,34,Female,2024-12-01 18:15:00,2024-12-04 16:00:00,N18.3,Chronic kidney disease,Nephrology,Dr. Lisa Brown,Urgent,United Healthcare,16800.50,2,false
+ADM011,PT1011,Christopher White,59,Male,2024-12-01 19:30:00,2024-12-07 10:00:00,C34.9,Malignant neoplasm of lung,Oncology,Dr. Patricia Green,Elective,Blue Cross,45200.00,5,false
+ADM012,PT1012,Barbara Harris,41,Female,2024-12-01 20:00:00,2024-12-02 12:00:00,R07.9,Chest pain,Cardiology,Dr. Sarah Johnson,Emergency,Cigna,5600.25,0,false
+ADM013,PT1013,Daniel Martin,77,Male,2024-12-01 21:15:00,2024-12-09 15:00:00,G30.9,Alzheimer disease,Neurology,Dr. Kevin Thompson,Urgent,Medicare,28900.00,7,false
+ADM014,PT1014,Nancy Thompson,50,Female,2024-12-01 22:30:00,2024-12-03 11:00:00,M54.5,Low back pain,Orthopedics,Dr. James Wilson,Elective,Aetna,7800.50,2,false
+ADM015,PT1015,Paul Garcia,63,Male,2024-12-01 23:00:00,2024-12-05 13:00:00,I63.9,Cerebral infarction,Neurology,Dr. Kevin Thompson,Emergency,Medicare,32100.75,3,false

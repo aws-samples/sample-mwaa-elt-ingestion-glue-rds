@@ -1,0 +1,188 @@
+<mxfile host="app.diagrams.net" modified="2024-12-03T00:00:00.000Z" agent="Draw.io" version="22.1.0" etag="xxx" type="device">
+  <diagram name="MWAA Healthcare Pipeline" id="architecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- VPC Container -->
+        <mxCell id="vpc" value="VPC (2 AZs)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#248814;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#AAB7B8;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="200" width="1440" height="800" as="geometry" />
+        </mxCell>
+        
+        <!-- Public Subnet -->
+        <mxCell id="publicSubnet" value="Public Subnets" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#248814;fillColor=#E9F3E6;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="60" width="320" height="200" as="geometry" />
+        </mxCell>
+        
+        <!-- NAT Gateway -->
+        <mxCell id="natGateway" value="NAT Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#4D27AA;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.nat_gateway;" vertex="1" parent="publicSubnet">
+          <mxGeometry x="120" y="80" width="78" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- Private Subnet (MWAA) -->
+        <mxCell id="privateSubnet" value="Private Subnets (MWAA)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#147EBA;fillColor=#E6F2F8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="300" width="680" height="220" as="geometry" />
+        </mxCell>
+        
+        <!-- MWAA Environment -->
+        <mxCell id="mwaa" value="MWAA Environment&#xa;(mw1.small)&#xa;Airflow 2.8.1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.managed_workflows_for_apache_airflow_workflow;" vertex="1" parent="privateSubnet">
+          <mxGeometry x="280" y="70" width="78" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- Isolated Subnet (RDS) -->
+        <mxCell id="isolatedSubnet" value="Isolated Subnets (Database)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#C925D1;fillColor=#F5EAF6;verticalAlign=top;align=left;spacingLeft=30;fontColor=#C925D1;dashed=0;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="560" width="680" height="200" as="geometry" />
+        </mxCell>
+        
+        <!-- RDS Aurora -->
+        <mxCell id="rds" value="Aurora PostgreSQL&#xa;Serverless v2&#xa;(0.5-1 ACU)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.aurora_instance;" vertex="1" parent="isolatedSubnet">
+          <mxGeometry x="280" y="70" width="78" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- S3 Buckets (Outside VPC) -->
+        <mxCell id="s3DagsBucket" value="S3 DAGs Bucket&#xa;(Versioned)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.bucket;" vertex="1" parent="1">
+          <mxGeometry x="880" y="80" width="75" height="78" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="s3DataBucket" value="S3 Data Bucket&#xa;(Healthcare CSV)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.bucket_with_objects;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="75" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- Lambda Function -->
+        <mxCell id="lambda" value="Lambda Function&#xa;(Trigger DAG)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#D86613;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.lambda_function;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="78" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- Secrets Manager -->
+        <mxCell id="secrets" value="Secrets Manager&#xa;(DB Credentials)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.secrets_manager;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="80" width="78" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- CloudWatch Logs -->
+        <mxCell id="cloudwatch" value="CloudWatch Logs" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#759C3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.cloudwatch;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="80" width="78" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- User/Browser -->
+        <mxCell id="user" value="User Browser&#xa;(Home)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3D;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="320" width="78" height="78" as="geometry" />
+        </mxCell>
+        
+        <!-- Arrows and Connections -->
+        
+        <!-- S3 Data Bucket to Lambda (Event Notification) -->
+        <mxCell id="arrow1" value="S3 Event&#xa;(ObjectCreated)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#FF6B6B;fontSize=11;fontColor=#FF6B6B;fontStyle=1;" edge="1" parent="1" source="s3DataBucket" target="lambda">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="79" />
+              <mxPoint x="200" y="79" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Lambda to MWAA (API Call) -->
+        <mxCell id="arrow2" value="Trigger DAG&#xa;(REST API)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4ECDC4;fontSize=11;fontColor=#4ECDC4;fontStyle=1;" edge="1" parent="1" source="lambda" target="mwaa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="319" y="180" />
+              <mxPoint x="439" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MWAA to S3 DAGs Bucket -->
+        <mxCell id="arrow3" value="Read DAGs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#95E1D3;fontSize=11;dashed=1;" edge="1" parent="1" source="mwaa" target="s3DagsBucket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="539" />
+              <mxPoint x="800" y="180" />
+              <mxPoint x="918" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MWAA to S3 Data Bucket -->
+        <mxCell id="arrow4" value="Read/Write CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#95E1D3;fontSize=11;dashed=1;" edge="1" parent="1" source="mwaa" target="s3DataBucket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="539" />
+              <mxPoint x="360" y="180" />
+              <mxPoint x="118" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MWAA to RDS -->
+        <mxCell id="arrow5" value="SQL Queries&#xa;(Port 5432)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#A8E6CF;fontSize=11;fontColor=#2C3E50;fontStyle=1;" edge="1" parent="1" source="mwaa" target="rds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="439" y="600" />
+              <mxPoint x="439" y="829" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MWAA to Secrets Manager -->
+        <mxCell id="arrow6" value="Get Credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#FFD93D;fontSize=11;dashed=1;" edge="1" parent="1" source="mwaa" target="secrets">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="539" />
+              <mxPoint x="800" y="180" />
+              <mxPoint x="1119" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MWAA to CloudWatch -->
+        <mxCell id="arrow7" value="Logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#C7CEEA;fontSize=11;dashed=1;" edge="1" parent="1" source="mwaa" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="539" />
+              <mxPoint x="800" y="180" />
+              <mxPoint x="1319" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- User to MWAA UI -->
+        <mxCell id="arrow8" value="HTTPS&#xa;(Public Access)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6C5CE7;fontSize=11;fontColor=#6C5CE7;fontStyle=1;" edge="1" parent="1" source="user" target="mwaa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="359" />
+              <mxPoint x="1360" y="539" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Legend -->
+        <mxCell id="legend" value="Legend" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#2C3E50;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="880" width="280" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="━━━  Event-driven trigger" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#FF6B6B;fontStyle=1;" vertex="1" parent="legend">
+          <mxGeometry y="30" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="━━━  Data flow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#4ECDC4;fontStyle=1;" vertex="1" parent="legend">
+          <mxGeometry y="60" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" value="- - -  Read/Write access" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#95E1D3;" vertex="1" parent="legend">
+          <mxGeometry y="90" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend4" value="━━━  User access" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontColor=#6C5CE7;fontStyle=1;" vertex="1" parent="legend">
+          <mxGeometry y="120" width="280" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Title -->
+        <mxCell id="title" value="MWAA Healthcare Data Pipeline Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#2C3E50;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1040" width="800" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Description -->
+        <mxCell id="description" value="Event-driven ELT pipeline: S3 upload → Lambda triggers MWAA DAG → Process CSV → Transform in PostgreSQL" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#7F8C8D;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1080" width="1000" height="30" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

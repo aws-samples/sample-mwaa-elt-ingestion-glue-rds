@@ -1,0 +1,11 @@
+admission_id,patient_id,patient_name,age,gender,admission_date,discharge_date,diagnosis_code,diagnosis_description,department,attending_physician,admission_type,insurance_provider,total_charges
+ADM016,PT1016,Karen Rodriguez,44,Female,2024-12-01 14:00:00,2024-12-03 10:00:00,J44.1,COPD with exacerbation,Pulmonology,Dr. Michael Chen,Emergency,Blue Cross,13400.00
+ADM017,PT1017,Steven Lee,56,Male,2024-12-01 14:30:00,2024-12-02 16:00:00,K29.7,Gastritis,Gastroenterology,Dr. Susan Miller,Urgent,United Healthcare,4200.50
+ADM018,PT1018,Betty Wilson,68,Female,2024-12-01 15:00:00,2024-12-06 12:00:00,I48.91,Atrial fibrillation,Cardiology,Dr. Sarah Johnson,Elective,Medicare,19800.25
+ADM019,PT1019,Edward Moore,39,Male,2024-12-01 15:30:00,2024-12-01 22:00:00,T14.1,Fracture of arm,Orthopedics,Dr. James Wilson,Emergency,Aetna,6700.00
+ADM020,PT1020,Dorothy Taylor,72,Female,2024-12-01 16:00:00,2024-12-08 09:00:00,N39.0,Urinary tract infection,Urology,Dr. Richard Adams,Urgent,Medicare,11500.75
+ADM021,PT1021,Ronald Anderson,47,Male,2024-12-01 16:30:00,2024-12-04 14:00:00,K21.9,GERD,Gastroenterology,Dr. Susan Miller,Elective,Cigna,8900.00
+ADM022,PT1022,Sandra Thomas,53,Female,2024-12-01 17:00:00,2024-12-03 15:00:00,E78.5,Hyperlipidemia,Cardiology,Dr. Sarah Johnson,Elective,Blue Cross,6200.50
+ADM023,PT1023,Kenneth Jackson,61,Male,2024-12-01 17:30:00,2024-12-05 11:00:00,I25.1,Coronary artery disease,Cardiology,Dr. Sarah Johnson,Urgent,Medicare,24300.00
+ADM024,PT1024,Donna White,35,Female,2024-12-01 18:00:00,2024-12-02 14:00:00,O42.9,Premature rupture of membranes,Obstetrics,Dr. Amanda White,Emergency,United Healthcare,9800.25
+ADM025,PT1025,Jason Harris,58,Male,2024-12-01 18:30:00,2024-12-07 16:00:00,C18.9,Malignant neoplasm of colon,Oncology,Dr. Patricia Green,Elective,Blue Cross,38700.50

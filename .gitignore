@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js
+infrastructure/node_modules/
+infrastructure/npm-debug.log*
+infrastructure/yarn-debug.log*
+infrastructure/yarn-error.log*
+infrastructure/.npm
+infrastructure/.yarn-integrity
+
+# CDK
+infrastructure/cdk.out/
+infrastructure/cdk.context.json
+cdk.context.json
+
+# Lambda Layer
+infrastructure/lambda-layer/
+infrastructure/lambda-layer.zip
+
+# AWS
+.aws/
+*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+/tmp/
+*.tmp
+*-response.json
