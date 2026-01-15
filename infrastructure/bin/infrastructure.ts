@@ -6,7 +6,7 @@ import { AwsSolutionsChecks, NagSuppressions } from 'cdk-nag';
 
 const app = new cdk.App();
 const stack = new InfrastructureStack(app, 'InfrastructureStack', {
-  stackName: "mwaa-env-4"
+  stackName: "mwaa-env"
   /* For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
 });
 

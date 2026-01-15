@@ -1,7 +1,7 @@
 .PHONY: help install deploy setup-db verify-db test status outputs get-db-connection clean destroy
 
 # Variables
-STACK_NAME ?= mwaa-env-4
+STACK_NAME ?= mwaa-env
 AWS_REGION ?= eu-west-1
 AWS_ACCOUNT ?= $(shell aws sts get-caller-identity --region $(AWS_REGION) --query Account --output text)
 
